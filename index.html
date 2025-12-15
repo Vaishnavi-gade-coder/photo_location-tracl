@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Location & Camera Permission</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+        }
+        video, canvas {
+            border: 1px solid black;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Allow Location & Camera</h2>
+
+<button onclick="getLocation()">Get Location</button>
+<p id="location"></p>
+
+<br><br>
+
+<button onclick="openCamera()">Open Camera</button><br><br>
+<video id="video" width="300" height="200" autoplay></video><br>
+<button onclick="takePhoto()">Capture Photo</button><br><br>
+<canvas id="canvas" width="300" height="200"></canvas>
+
+<script>
+    // LOCATION
+    function getLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(showPosition);
+        } else {
+            alert("Geolocation not supported");
+        }
+    }
+
+    function showPosition(position) {
+        document.getElementById("location").innerHTML =
+            "Latitude: " + position.coords.latitude +
+            "<br>Longitude: " + position.coords.longitude;
+    }
+
+    // CAMERA
+    let video = document.getElementById("video");
+
+    function openCamera() {
+        navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+            video.srcObject = stream;
+        })
+        .catch(err => {
+            alert("Camera access denied");
+        });
+    }
+
+    function takePhoto() {
+        let canvas = document.getElementById("canvas");
+        let context = canvas.getContext("2d");
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+    }
+</script>
+
+</body>
+</html>
